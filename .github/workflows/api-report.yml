@@ -1,0 +1,18 @@
+name: API test
+
+on:
+  push:
+    branches: [main, ci/api-report]   # ci/api-report는 시험용
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  api:
+    uses: baekchangjoon/tainted-spring-blackbox-tests/.github/workflows/api-report.yml@ci/api-report
+    with:
+      service: diary
