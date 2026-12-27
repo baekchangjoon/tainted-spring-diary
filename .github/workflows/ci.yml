@@ -16,3 +16,11 @@ jobs:
           cache: gradle
       - name: Build & Test
         run: chmod +x ./gradlew && ./gradlew build --no-daemon
+      - name: Upload test results (JUnit XML)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: junit-unit
+          path: build/test-results/**/TEST-*.xml
+          if-no-files-found: warn
+          retention-days: 90
