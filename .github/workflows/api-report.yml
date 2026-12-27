@@ -13,6 +13,6 @@ permissions:
 
 jobs:
   api:
-    uses: baekchangjoon/tainted-spring-blackbox-tests/.github/workflows/api-report.yml@main
+    uses: baekchangjoon/tainted-spring-blackbox-tests/.github/workflows/api-report.yml@ci/allure-report
     with:
       service: diary
